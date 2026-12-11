@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import sn.edu.ept.milia.ScolariteApi.entities.Carte;
+import sn.edu.ept.milia.ScolariteApi.entities.Contact;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.entities.Genre;
 import sn.edu.ept.milia.ScolariteApi.repositories.CarteRepository;
@@ -97,10 +98,13 @@ public class InitEtudiant implements CommandLineRunner {
         e.setPrenom(randomValue(prenomsTab));
         e.setNom(randomValue(nomsTab));
         e.setGenre(genre);
+        e.setPwd("change it");
         String email=e.getPrenom().charAt(0)+"."+e.getNom()+num+"@ept.edu.sn";
         email=email.toLowerCase().replaceAll("\\s", "");
         email=email.replaceAll("[éèêë]","e");
-        e.setEmail(email);
+        Contact c=new Contact();
+        c.setEmail(email);
+        e.setContact(c);
         if (num ==50){
             e.setDateNaissance(LocalDate.of(2000, 5,15));
         }

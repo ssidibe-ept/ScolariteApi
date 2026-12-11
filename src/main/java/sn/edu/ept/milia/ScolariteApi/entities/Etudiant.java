@@ -35,19 +35,13 @@ public class Etudiant {
     )
     private String prenom;
 
-    private String adresse;
-
     @Schema(
             description = "Numéro de telephone de l'étudiant ou d'un de ses parents",
             example = "+221 XX XXX XX XX"
     )
-    @Column(unique = true, length = 20)
-    @JsonIgnore
-    private String telephone;
 
-    @Column(unique = true, nullable = false, length = 50)
-    private String email;
-
+    @Column(nullable = false)
+    private String pwd;
 
     @Enumerated(EnumType.STRING)
     private Genre genre;
@@ -64,6 +58,8 @@ public class Etudiant {
     @Transient
     private Integer age;
 
+    @Embedded
+    private Contact contact;
 
     @OneToOne(mappedBy = "etudiant",
             fetch = FetchType.EAGER)

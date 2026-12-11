@@ -2,6 +2,7 @@ package sn.edu.ept.milia.ScolariteApi.services;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import sn.edu.ept.milia.ScolariteApi.dto.EtudiantSimple;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.repositories.EtudiantRepository;
 
@@ -18,11 +19,15 @@ public class EtudiantService {
         return etudiantRepository.findAll();
     }
 
-    public List<Etudiant> search(String txt){
-        if(txt== null || txt.isBlank()){
-            return getAllEtudiants();
-        }
-        return etudiantRepository.search(txt);
+    public List<EtudiantSimple> search(String txt){
+        List<Etudiant> etudiants = txt==null || txt.isBlank()
+                ? getAllEtudiants(): etudiantRepository.search(txt);
+
+        List<EtudiantSimple> results = etudiants.stream()
+                .map(EtudiantSimple::from)
+                .toList();
+        return results;
+
     }
 
     public Optional<Etudiant> findById(Integer id){

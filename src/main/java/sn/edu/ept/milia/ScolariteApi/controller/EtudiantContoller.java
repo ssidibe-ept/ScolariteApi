@@ -3,6 +3,7 @@ package sn.edu.ept.milia.ScolariteApi.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import sn.edu.ept.milia.ScolariteApi.dto.EtudiantSimple;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.services.EtudiantService;
 
@@ -21,7 +22,7 @@ public class EtudiantContoller {
             description = "Retourne la liste de tous les etudiants de l'ecole"
     )
     @GetMapping
-    public List<Etudiant> getAll(
+    public List<EtudiantSimple> getAll(
             @RequestParam(required = false) String search){
         return etudiantService.search(search);
     }
