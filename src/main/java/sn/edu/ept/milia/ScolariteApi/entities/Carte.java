@@ -1,5 +1,6 @@
 package sn.edu.ept.milia.ScolariteApi.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,6 +26,7 @@ public class Carte {
 
     @Column(nullable = false)
     private LocalDate dateExpiration;
+
 
     @OneToOne
     @JoinColumn(name = "apprenant_id", nullable = false)

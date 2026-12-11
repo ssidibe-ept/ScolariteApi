@@ -64,6 +64,7 @@ public class Etudiant {
     @Transient
     private Integer age;
 
+
     @OneToOne(mappedBy = "etudiant",
             fetch = FetchType.EAGER)
     private Carte carte;
