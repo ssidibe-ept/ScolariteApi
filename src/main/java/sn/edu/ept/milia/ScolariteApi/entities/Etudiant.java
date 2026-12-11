@@ -64,6 +64,10 @@ public class Etudiant {
     @Transient
     private Integer age;
 
+    @OneToOne(mappedBy = "etudiant",
+            fetch = FetchType.EAGER)
+    private Carte carte;
+
     @Override
     public String toString() {
         return "id="+id+" prenom:"+prenom+" senegalais="+isSenegalais+" genre="+genre;
