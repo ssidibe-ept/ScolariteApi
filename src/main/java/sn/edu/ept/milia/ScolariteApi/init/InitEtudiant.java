@@ -41,7 +41,8 @@ public class InitEtudiant implements CommandLineRunner {
             log.warn("Pas d'étudiant en base de données");
             log.warn("Début creation automatique de {} étudiants",nbEtudiantsToCreate);
             for (int i = 0; i < nbEtudiantsToCreate; i++) {
-                Etudiant e=generateEtudiant();
+                Etudiant e=generateEtudiant(i+1);
+
                 etudiantRepository.save(e);
                 log.info("etudiant genere : {}",e);
             }
@@ -50,7 +51,7 @@ public class InitEtudiant implements CommandLineRunner {
         }
     }
 
-    private Etudiant generateEtudiant() {
+    private Etudiant generateEtudiant(int num) {
         log.debug("Creation aleatoire d'un etudiant");
         Etudiant e = new Etudiant();
         String[] nomsTab;
@@ -77,9 +78,17 @@ public class InitEtudiant implements CommandLineRunner {
                 genre=Genre.FEMININ;
             }
         }
+
         e.setPrenom(randomValue(prenomsTab));
         e.setNom(randomValue(nomsTab));
         e.setGenre(genre);
+        String email=e.getPrenom().charAt(0)+"."+e.getNom()+num+"@ept.edu.sn";
+        email=email.toLowerCase().replaceAll("\\s", "");
+        email=email.replaceAll("[éèêë]","e");
+        e.setEmail(email);
+        if (num ==50){
+            e.setDateNaissance(LocalDate.of(2000, 5,15));
+        }
         return e;
     }
 
